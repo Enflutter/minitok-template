@@ -18,4 +18,4 @@ report sections). The shares must sum to 100%.
 | Member | Main contributions | Approx. share |
 |---|---|---|
 | <!-- Enas --> | <!-- Completed all Part A tasks, including implementation and testing. --> | <!-- 50% --> |
-| <!-- name --> | <!-- e.g. A3 determinization, A4 scanner, examples, report §theory --> | <!-- % --> |
+| <!--Rasha --> | <!--Completed Part B report and implemented the BPE-from-scratch bonus  --> | <!-- 50% --> |
