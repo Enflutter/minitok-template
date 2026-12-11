@@ -64,7 +64,7 @@ We compared our scratch BPE implementation with OpenAI's tiktoken, which uses th
 We trained our scratch BPE tokenizer using 300 merge rules on the provided corpus. After applying the learned merge rules, the tokenizer produced a total of 812 tokens.
 
 - Number of merge rules: 300
-- Total tokens emitted: 812
+- Total tokens emitted: 812 
 
 These results demonstrate how BPE builds larger subword tokens by repeatedly merging frequent adjacent character pairs.
 
