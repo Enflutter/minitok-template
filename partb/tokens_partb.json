@@ -2,8 +2,13 @@
   "tokens": [
     {
       "name": "WS",
-      "regex": "( |\\t|\\n)*",
+      "regex": "( |\\t|\\n)",
       "skip": true
+    },
+    {
+      "name": "FLOAT",
+      "regex": "<digit>*\\.<digit>*",
+      "skip": false
     },
     {
       "name": "NUMBER",
@@ -13,6 +18,11 @@
     {
       "name": "IDENT",
       "regex": "<letter>(<letter>|<digit>|_)*",
+      "skip": false
+    },
+    {
+      "name": "EMOJI",
+      "regex": "😀|🚀|❤|️",
       "skip": false
     },
     {
@@ -26,13 +36,43 @@
       "skip": false
     },
     {
-      "name": "STAR",
-      "regex": "\\*",
+      "name": "EQUAL",
+      "regex": "=",
       "skip": false
     },
     {
-      "name": "SLASH",
-      "regex": "/",
+      "name": "GREATER",
+      "regex": ">",
+      "skip": false
+    },
+    {
+      "name": "DOT",
+      "regex": "\\.",
+      "skip": false
+    },
+    {
+      "name": "COMMA",
+      "regex": ",",
+      "skip": false
+    },
+    {
+      "name": "COLON",
+      "regex": ":",
+      "skip": false
+    },
+    {
+      "name": "LPAREN",
+      "regex": "\\(",
+      "skip": false
+    },
+    {
+      "name": "RPAREN",
+      "regex": "\\)",
+      "skip": false
+    },
+    {
+      "name": "QUOTE",
+      "regex": "\"",
       "skip": false
     }
   ]
