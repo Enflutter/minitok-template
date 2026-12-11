@@ -7,7 +7,7 @@ write "Individual work" in the table below.
 
 | Name | Student ID | GitHub username |
 |---|---|---|
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
+| <!-- Rasha Ali Mohammed --> | <!-- 202200392 --> | <!-- Rasha202 --> |
 | <!-- full name --> | <!-- ID --> | <!-- @username --> |
 
 ## Contributions
