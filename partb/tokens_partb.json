@@ -1,0 +1,39 @@
+{
+  "tokens": [
+    {
+      "name": "WS",
+      "regex": "( |\\t|\\n)*",
+      "skip": true
+    },
+    {
+      "name": "NUMBER",
+      "regex": "<digit>*",
+      "skip": false
+    },
+    {
+      "name": "IDENT",
+      "regex": "<letter>(<letter>|<digit>|_)*",
+      "skip": false
+    },
+    {
+      "name": "PLUS",
+      "regex": "\\+",
+      "skip": false
+    },
+    {
+      "name": "MINUS",
+      "regex": "-",
+      "skip": false
+    },
+    {
+      "name": "STAR",
+      "regex": "\\*",
+      "skip": false
+    },
+    {
+      "name": "SLASH",
+      "regex": "/",
+      "skip": false
+    }
+  ]
+}
