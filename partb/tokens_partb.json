@@ -1,0 +1,79 @@
+{
+  "tokens": [
+    {
+      "name": "WS",
+      "regex": "( |\t|\n)",
+      "skip": true
+    },
+    {
+      "name": "FLOAT",
+      "regex": "<digit>*\\.<digit>*",
+      "skip": false
+    },
+    {
+      "name": "NUMBER",
+      "regex": "<digit>*",
+      "skip": false
+    },
+    {
+      "name": "IDENT",
+      "regex": "<letter>|<letter>(<letter>|<digit>|_)*",
+      "skip": false
+    },
+    {
+      "name": "EMOJI",
+      "regex": "😀|🚀|❤|️",
+      "skip": false
+    },
+    {
+      "name": "PLUS",
+      "regex": "\\+",
+      "skip": false
+    },
+    {
+      "name": "MINUS",
+      "regex": "-",
+      "skip": false
+    },
+    {
+      "name": "EQUAL",
+      "regex": "=",
+      "skip": false
+    },
+    {
+      "name": "GREATER",
+      "regex": ">",
+      "skip": false
+    },
+    {
+      "name": "DOT",
+      "regex": "\\.",
+      "skip": false
+    },
+    {
+      "name": "COMMA",
+      "regex": ",",
+      "skip": false
+    },
+    {
+      "name": "COLON",
+      "regex": ":",
+      "skip": false
+    },
+    {
+      "name": "LPAREN",
+      "regex": "\\(",
+      "skip": false
+    },
+    {
+      "name": "RPAREN",
+      "regex": "\\)",
+      "skip": false
+    },
+    {
+      "name": "QUOTE",
+      "regex": "\"",
+      "skip": false
+    }
+  ]
+}
