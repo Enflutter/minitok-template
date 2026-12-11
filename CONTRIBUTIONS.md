@@ -8,7 +8,7 @@ write "Individual work" in the table below.
 | Name | Student ID | GitHub username |
 |---|---|---|
 | <!-- Rasha Ali Mohammed --> | <!-- 202200392 --> | <!-- Rasha202 --> |
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
+| <!-- Enas Hamid Saleh --> | <!-- 202200318 --> | <!-- Enflutter --> |
 
 ## Contributions
 
@@ -17,5 +17,5 @@ report sections). The shares must sum to 100%.
 
 | Member | Main contributions | Approx. share |
 |---|---|---|
-| <!-- name --> | <!-- e.g. A1 spec loader, A2 regex parser, CLI, report §comparison --> | <!-- % --> |
+| <!-- Enas --> | <!-- Completed all Part A tasks, including implementation and testing. --> | <!-- 50% --> |
 | <!-- name --> | <!-- e.g. A3 determinization, A4 scanner, examples, report §theory --> | <!-- % --> |
