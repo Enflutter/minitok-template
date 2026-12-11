@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import sys
 
@@ -13,66 +12,53 @@ from minitok.automata import build_token_dfa, scan
 
 def main():
     partb = Path(__file__).resolve().parent
-
     corpus_path = partb / "corpus.txt"
     spec_path = partb / "tokens_partb.json"
 
-    # Read corpus
     corpus = corpus_path.read_text(encoding="utf-8")
 
     # Part A tokenizer
     spec = load_spec(spec_path)
     dfa = build_token_dfa(spec)
     lexer_tokens = scan(dfa, spec, corpus)
+    unique_lexemes = sorted({t.lexeme for t in lexer_tokens}, key=len, reverse=True)
 
     # OpenAI tiktoken
     encoding = tiktoken.get_encoding("cl100k_base")
     bpe_tokens = encoding.encode(corpus)
 
-    # Results
-    lexer_count = len(lexer_tokens)
-    bpe_count = len(bpe_tokens)
+    # Compare how the longest lexemes from your corpus are split by tiktoken
+    longest_comparisons = []
+    for lex in unique_lexemes[:10]:
+        bpe_ids = encoding.encode(lex)
+        bpe_pieces = [encoding.decode([tid]) for tid in bpe_ids]
+        longest_comparisons.append(
+            f"  {lex!r} -> MiniTok: 1 token | Tiktoken ({len(bpe_pieces)}): {bpe_pieces}"
+        )
 
-    results = f"""
-PART B: TOKENIZER COMPARISON
+    results = f"""PART B: TOKENIZER COMPARISON
 ============================
+Corpus size: {len(corpus)} chars | {len(corpus.encode('utf-8'))} bytes
 
-Corpus size:
-Characters: {len(corpus)}
-Bytes: {len(corpus.encode('utf-8'))}
-
-MINITOK RESULTS
----------------
-Vocabulary classes: {len(spec.tokens)}
-Number of tokens: {lexer_count}
-
-TIKTOKEN RESULTS
+MINITOK (Part A)
 ----------------
-Encoding: cl100k_base
-Vocabulary size: {encoding.n_vocab}
-Number of tokens: {bpe_count}
+Token classes in spec: {len(spec.tokens)}
+Unique lexemes in corpus: {len(unique_lexemes)}
+Total tokens emitted: {len(lexer_tokens)}
 
-COMPARISON
-----------
-MinITok tokens: {lexer_count}
-Tiktoken tokens: {bpe_count}
-Difference: {abs(lexer_count - bpe_count)}
+TIKTOKEN (cl100k_base)
+----------------------
+Fixed vocabulary size: {encoding.n_vocab}
+Total tokens emitted: {len(bpe_tokens)}
 
-MINITOK SAMPLE
---------------
-{[t.lexeme for t in lexer_tokens[:40]]}
-
-TIKTOKEN SAMPLE
----------------
-{bpe_tokens[:40]}
-
+LONGEST LEXEMES IN CORPUS (MiniTok vs Tiktoken)
+-----------------------------------------------
+{chr(10).join(longest_comparisons)}
 """
 
     output_path = partb / "comparison_results.txt"
     output_path.write_text(results, encoding="utf-8")
-
     print(results)
-    print(f"Results saved to: {output_path}")
 
 
 if __name__ == "__main__":
