@@ -1,0 +1,31 @@
+
+total = 1250
+student_count = 48
+average_score = 87.5
+highest_score = 99.0
+lowest_score = 42.5
+passed_students = 41
+failed_students = 7
+course_name = "Computer Science"
+department = "Information Technology"
+semester = 1
+year = 2026
+bonus_points = 2
+final_grade = average_score + bonus_points
+minimum_grade = 50
+is_successful = final_grade > minimum_grade
+student_id = 20261234
+long_variable_name = 987654321
+machine_learning_score = 91.75
+natural_language_score = 88.25
+result = highest_score - lowest_score
+
+A tokenizer is an important component of modern language processing systems. It divides text into smaller units called tokens. These tokens can represent words, numbers, punctuation marks, or smaller parts of words. Different tokenizers use different methods to split the same sentence.
+
+A regular expression describes a pattern in a sequence of characters. A finite automaton can recognize whether an input string follows a particular pattern. In a traditional lexical analyzer, token classes are defined using regular expressions and converted into finite automata. The scanner then reads the input and selects the longest valid match. This method is useful for programming languages and compiler design.
+
+Modern language models use subword tokenization to process text. Byte Pair Encoding, also known as BPE, learns frequent character sequences from a training corpus. Frequent sequences can become larger tokens, while rare words may be divided into several smaller pieces. A long identifier such as machine_learning_score may be split differently depending on the tokenizer vocabulary.
+
+Numbers can also produce different tokenization results. For example, 123456789, 3.141592, and 20261211 may be represented as one token or multiple tokens. Rare technical words such as automata, determinization, and tokenization can also be divided into smaller pieces. Emoji characters such as 😀 🚀 ❤️ may require special handling because their byte representations can contain multiple bytes.
+
+The main goal of this experiment is to compare a hand-written regular-expression tokenizer with the cl100k_base encoding used by tiktoken. Both systems process text, but their approaches are different. The regular-expression tokenizer follows predefined token patterns, while BPE uses a vocabulary and learned merge rules. Comparing their outputs helps explain the relationship between classical compiler theory and modern language models.
