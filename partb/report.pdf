@@ -46,3 +46,28 @@ The experiment demonstrates the difference between traditional lexical analysis 
 MiniTok provides predictable tokens based on manually defined rules, while tiktoken offers flexible subword segmentation using a learned vocabulary and merge rules.
 
 The comparison highlights how classical automata theory remains relevant to modern NLP systems.
+
+## 6. Bonus: BPE from Scratch vs. Tiktoken
+
+For the bonus task, we implemented Byte Pair Encoding (BPE) from scratch using Python's standard library.
+
+Our implementation consists of three main functions:
+
+- **train_bpe:** Counts adjacent character pairs, selects the most frequent pair, and learns merge rules in order. Ties are resolved deterministically by selecting the lexicographically smallest pair.
+- **encode:** Starts with individual characters and applies the learned merge rules in training order to produce subword tokens.
+- **decode:** Reconstructs the original text by concatenating the generated tokens.
+
+We compared our scratch BPE implementation with OpenAI's tiktoken, which uses the pre-trained `cl100k_base` encoding. Our implementation learns merge rules directly from the provided corpus, whereas tiktoken uses an existing vocabulary and pre-trained merge rules.
+
+### Experimental Results
+
+We trained our scratch BPE tokenizer using 300 merge rules on the provided corpus. After applying the learned merge rules, the tokenizer produced a total of 812 tokens.
+
+- Number of merge rules: 300
+- Total tokens emitted: 812
+
+These results demonstrate how BPE builds larger subword tokens by repeatedly merging frequent adjacent character pairs.
+
+The two approaches can produce different token boundaries and token counts because they use different training data, vocabularies, and merge rules.
+
+This implementation helped us understand how BPE builds larger tokens and demonstrated the difference between training a tokenizer from scratch and using a pre-trained tokenizer.
