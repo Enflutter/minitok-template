@@ -1,0 +1,41 @@
+# Part B: Comparing a Regular-Expression Tokenizer with tiktoken
+
+**Course:** ITCS317 – Regular Languages Meet LLMs
+
+## 1. Introduction
+
+The purpose of this experiment is to compare our hand-written MinITok tokenizer with OpenAI's tiktoken using the cl100k_base encoding.
+
+The experiment uses a corpus containing programming code, numerical values, identifiers, technical terminology, and English paragraphs.
+
+## 2. Vocabulary and Token Count
+
+MinITok uses 15 predefined token classes based on regular expressions. These classes recognize identifiers, numbers, operators, punctuation, whitespace, and emojis.
+
+In contrast, tiktoken uses a learned BPE vocabulary containing approximately 100,000 tokens.
+
+The exact number of tokens produced by each tokenizer is measured using the same corpus.
+
+## 3. Tokenization Analysis
+
+**Rare Words:** MinITok recognizes complete words as identifiers when they match its predefined pattern. Tiktoken may divide rare words into smaller subword units.
+
+**Long Identifiers:** MinITok recognizes identifiers such as `machine_learning_score` as one token. Tiktoken may divide the identifier into several subword tokens.
+
+**Numbers:** MinITok separates numbers according to its predefined number and floating-point patterns. Tiktoken can represent numbers using one or multiple tokens.
+
+**Emoji:** MinITok uses explicitly defined emoji patterns. Tiktoken processes emoji through its byte-level encoding and learned merges.
+
+## 4. Theory and Practice
+
+Regular expressions are used to define token classes in traditional lexical analyzers. These expressions are converted into finite automata that recognize valid patterns. The scanner applies maximal munch to select the longest valid match.
+
+BPE works differently because it learns frequent subword combinations from training data. It uses a vocabulary and ordered merge rules rather than predefined lexical patterns.
+
+Both approaches involve finite-state-related ideas, but a regular-expression tokenizer is directly based on finite automata, while BPE is a learned tokenization method and is not itself a finite automaton.
+
+## 5. Conclusion
+
+The experiment demonstrates the difference between traditional lexical analysis and modern language-model tokenization. MinITok provides predictable tokens based on manually defined rules, while tiktoken offers flexible subword segmentation using learned vocabulary and merge rules.
+
+The comparison highlights how classical automata theory remains relevant to modern NLP systems.
