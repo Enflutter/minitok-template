@@ -125,6 +125,10 @@ Partial bonus is not awarded; the gate is all-or-nothing.
   Undisclosed/out-of-bounds use = misconduct. You may be asked to explain any
   part of your code in a short viva.
 
+## Tools used
+
+- **AI assistant:** ChatGPT
+- 
 ## Submission requirements
 1. **Fork + repo link:** fork created, **repo link on Blackboard**, and CI has
    run at least once (even if red).
